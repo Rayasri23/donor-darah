@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.tugasakhirku.ui.home.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/navigation_caridonor"
+        android:name="com.example.tugasakhirku.ui.caridonor.CaridonorFragment"
+        android:label="@string/title_caridonor"
+        tools:layout="@layout/fragment_caridonor" />
+
+    <fragment
+        android:id="@+id/navigation_Stokdarah"
+        android:name="com.example.tugasakhirku.ui.stokdarah.StokdarahFragment"
+        android:label="@string/title_stokdarah"
+        tools:layout="@layout/fragment_stokdarah" />
+
+    <fragment
+        android:id="@+id/navigation_Event"
+        android:name="com.example.tugasakhirku.ui.event.EventFragment"
+        android:label="@string/title_event"
+        tools:layout="@layout/fragment_event" />
+
+    <fragment
+        android:id="@+id/navigation_Profil"
+        android:name="com.example.tugasakhirku.ui.profil.ProfilFragment"
+        android:label="@string/title_profil"
+        tools:layout="@layout/fragment_profil" />
+
+        <!-- Action ke UpdateProfilFragment -->
+        <action
+            android:id="@+id/action_profilFragment_to_updateProfilFragment"
+            app:destination="@id/navigation_UpdateProfil" />
+    <fragment
+        android:id="@+id/navigation_UpdateProfil"
+        android:name="com.example.tugasakhirku.ui.profil.UpdateProfilFragment"
+        android:label="Edit Profil"
+        tools:layout="@layout/fragment_update_profil" />
+</navigation>

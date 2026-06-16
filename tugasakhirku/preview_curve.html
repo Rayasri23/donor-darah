@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>#map { height: 100vh; width: 100%; }</style>
+</head>
+<body>
+    <div id="map"></div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([-3.9753, 122.5270], 20);
+        L.tileLayer('http://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}', { maxZoom: 22 }).addTo(map);
+
+        var data = {"curveA":[[-3.9750713,122.526744],[-3.97524767057,122.52692997387],[-3.97542395657,122.52711602787001],[-3.9756055,122.5273078]],"curveB":[[-3.9750713,122.526744],[-3.97524750143,122.52693013412998],[-3.97542378743,122.52711618813],[-3.9756055,122.5273078]],"straight":[[-3.9750713,122.526744],[-3.9756055,122.5273078]]};
+        L.polyline(data.straight, {color: 'red', weight: 4}).addTo(map).bindPopup("Straight");
+        L.polyline(data.curveA, {color: 'blue', weight: 4}).addTo(map).bindPopup("Curve A");
+        L.polyline(data.curveB, {color: 'green', weight: 4}).addTo(map).bindPopup("Curve B");
+    </script>
+</body>
+</html>

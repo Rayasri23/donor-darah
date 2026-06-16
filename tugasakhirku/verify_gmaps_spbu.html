@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audit Koordinat OSM vs Google Maps</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>#map { height: 100vh; width: 100%; margin: 0; }</style>
+</head>
+<body>
+    <div id="map"></div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([-3.9750713, 122.5267440], 19);
+        
+        // Google Hybrid Maps
+        L.tileLayer('http://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}', {
+            maxZoom: 22,
+            attribution: 'Google Maps'
+        }).addTo(map);
+
+        var coords = [
+            {id: 'P1', lat: -3.9745098, lng: 122.5261476},
+            {id: 'P2', lat: -3.9747380, lng: 122.5263447},
+            {id: 'P3', lat: -3.9748848, lng: 122.5265390},
+            {id: 'P4', lat: -3.9750713, lng: 122.5267440},
+            {id: 'P5', lat: -3.9756055, lng: 122.5273078},
+            {id: 'P6', lat: -3.9758050, lng: 122.5275508},
+            {id: 'P7', lat: -3.9758925, lng: 122.5276513},
+            {id: 'P8', lat: -3.9761618, lng: 122.5279450},
+            {id: 'P9', lat: -3.9762657, lng: 122.5280594}
+        ];
+
+        coords.forEach(function(p) {
+            var myIcon = L.divIcon({
+                className: 'my-div-icon',
+                html: '<div style="background-color: yellow; border: 2px solid red; border-radius: 50%; width: 24px; height: 24px; text-align: center; line-height: 20px; font-weight: bold; font-size: 12px; transform: translate(-50%, -50%); color: black;">' + p.id + '</div>',
+                iconSize: [24, 24]
+            });
+            
+            L.marker([p.lat, p.lng], {icon: myIcon}).addTo(map).bindPopup(p.id + ": " + p.lat + ", " + p.lng);
+        });
+        
+        // Draw polyline connecting them to show the path
+        var latlngs = coords.map(c => [c.lat, c.lng]);
+        L.polyline(latlngs, {color: 'red', weight: 4, dashArray: '5, 10'}).addTo(map);
+    </script>
+</body>
+</html>

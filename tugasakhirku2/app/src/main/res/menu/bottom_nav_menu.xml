@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/navigation_home"
+        android:icon="@drawable/ic_home_black_24dp"
+        android:title="@string/title_home" />
+
+    <item
+        android:id="@+id/navigation_caridonor"
+        android:icon="@drawable/ic_caridonor_24dp"
+        android:title="@string/title_caridonor" />
+
+    <item
+        android:id="@+id/navigation_Stokdarah"
+        android:icon="@drawable/ic_blood_24dp"
+        android:title="@string/title_stokdarah" />
+
+    <item
+        android:id="@+id/navigation_Event"
+        android:icon="@drawable/ic_event_24dp"
+        android:title="@string/title_event" />
+
+    <item
+        android:id="@+id/navigation_Profil"
+        android:icon="@drawable/ic_profil_24dp"
+        android:title="@string/title_profil" />
+
+</menu>

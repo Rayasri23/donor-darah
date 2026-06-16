@@ -1,0 +1,244 @@
+<?php
+
+namespace App\Services;
+
+class DijkstraService
+{
+    /**
+     * Dijkstra dengan pre-built adjacency list (lebih cepat karena graph sudah dibangun).
+     * 
+     * @param array  $graph  Adjacency list [node => [neighbor => weight, ...], ...]
+     * @param string $start  Node code awal
+     * @param string $end    Node code tujuan
+     * @param bool   $debug  Jika true, kumpulkan log iterasi untuk verifikasi
+     * @return array ['distance' => float, 'path' => array, 'debug_log' => array (opsional)]
+     */
+    public function shortestPathWithGraph(array $graph, string $start, string $end, bool $debug = false)
+    {
+        $dist = [];
+        $prev = [];
+        $visited = [];
+        $debugLog = [];
+        $iteration = 0;
+
+        $dist[$start] = 0;
+
+        // Gunakan SplPriorityQueue sebagai min-heap
+        $queue = new \SplPriorityQueue();
+        $queue->setExtractFlags(\SplPriorityQueue::EXTR_BOTH);
+        $queue->insert($start, 0);
+
+        while (!$queue->isEmpty()) {
+            $top = $queue->extract();
+            $u = $top['data'];
+
+            // Skip jika node sudah pernah dikunjungi
+            if (isset($visited[$u])) continue;
+            $visited[$u] = true;
+            $iteration++;
+
+            $currentDist = $dist[$u];
+
+            if ($debug && $iteration <= 200) {
+                $iterLog = [
+                    'iteration' => $iteration,
+                    'node' => $u,
+                    'distance_m' => round($currentDist, 2),
+                    'relaxations' => [],
+                ];
+            }
+
+            // Berhenti jika sudah sampai tujuan
+            if ($u === $end) {
+                if ($debug && $iteration <= 200) {
+                    $iterLog['note'] = 'DESTINATION REACHED';
+                    $debugLog[] = $iterLog;
+                }
+                break;
+            }
+
+            if (!isset($graph[$u])) {
+                if ($debug && $iteration <= 200) {
+                    $iterLog['note'] = 'No outgoing edges';
+                    $debugLog[] = $iterLog;
+                }
+                continue;
+            }
+
+            foreach ($graph[$u] as $v => $weight) {
+                if (isset($visited[$v])) continue;
+
+                $alt = $dist[$u] + $weight;
+                $oldDist = $dist[$v] ?? INF;
+
+                if ($alt < $oldDist) {
+                    $dist[$v] = $alt;
+                    $prev[$v] = $u;
+                    // Negatif karena SplPriorityQueue adalah max-heap
+                    // → negatif membuatnya jadi min-heap
+                    $queue->insert($v, -$alt);
+
+                    if ($debug && $iteration <= 200) {
+                        $iterLog['relaxations'][] = [
+                            'neighbor' => $v,
+                            'edge_weight_m' => round($weight, 2),
+                            'old_distance_m' => is_infinite($oldDist) ? 'INF' : round($oldDist, 2),
+                            'new_distance_m' => round($alt, 2),
+                            'updated' => true,
+                        ];
+                    }
+                } else {
+                    if ($debug && $iteration <= 200) {
+                        $iterLog['relaxations'][] = [
+                            'neighbor' => $v,
+                            'edge_weight_m' => round($weight, 2),
+                            'candidate_m' => round($alt, 2),
+                            'current_best_m' => round($oldDist, 2),
+                            'updated' => false,
+                        ];
+                    }
+                }
+            }
+
+            if ($debug && $iteration <= 200) {
+                $debugLog[] = $iterLog;
+            }
+        }
+
+        // Reconstruct path
+        $path = [];
+        $u = $end;
+        while ($u !== null) {
+            array_unshift($path, $u);
+            $u = $prev[$u] ?? null;
+        }
+
+        $result = [
+            'distance' => $dist[$end] ?? INF,
+            'path' => $path,
+        ];
+
+        if ($debug) {
+            $result['debug_log'] = $debugLog;
+            $result['total_iterations'] = $iteration;
+            $result['total_nodes_visited'] = count($visited);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Find K shortest (alternative) paths using penalty-based Dijkstra.
+     * 
+     * Uses in-place graph modification with undo log to avoid memory-heavy copy.
+     * Penalizes edges of found paths to force Dijkstra to find different routes.
+     * Only penalizes the middle portion of the path to avoid unnatural
+     * detours near start/end points.
+     */
+    public function findKShortestPaths(array &$graph, string $start, string $end, int $k = 3): array
+    {
+        $routes = [];
+        $penaltyFactor = 3.0;
+        $undoLog = []; // Track original weights for restoration
+
+        $maxAttempts = $k + 5; // Extra attempts for duplicates and filtered routes
+
+        for ($i = 0; $i < $maxAttempts && count($routes) < $k; $i++) {
+            $result = $this->shortestPathWithGraph($graph, $start, $end);
+
+            // No path found
+            if (empty($result['path']) || count($result['path']) < 2 || is_infinite($result['distance'])) {
+                break;
+            }
+
+            // Check for duplicate routes (>80% overlap with existing routes)
+            $isDuplicate = false;
+            foreach ($routes as $existing) {
+                $overlap = count(array_intersect($result['path'], $existing['path']));
+                $maxLen = max(count($result['path']), count($existing['path']));
+                if ($maxLen > 0 && ($overlap / $maxLen) > 0.80) {
+                    $isDuplicate = true;
+                    break;
+                }
+            }
+
+            if (!$isDuplicate) {
+                $routes[] = $result;
+            }
+
+            // Penalize only the MIDDLE portion of the path (skip first/last 10% of edges)
+            // This prevents alternatives from making tiny detours near start/end
+            $path = $result['path'];
+            $pathLen = count($path) - 1;
+            $skipEdges = max(1, (int)floor($pathLen * 0.10)); // Skip 10% at each end
+            $penaltyStart = $skipEdges;
+            $penaltyEnd = $pathLen - $skipEdges;
+
+            for ($j = 0; $j < $pathLen; $j++) {
+                // Only penalize middle edges
+                if ($j < $penaltyStart || $j >= $penaltyEnd) continue;
+
+                $u = $path[$j];
+                $v = $path[$j + 1];
+
+                if (isset($graph[$u][$v])) {
+                    if (!isset($undoLog["$u|$v"])) {
+                        $undoLog["$u|$v"] = $graph[$u][$v]; // Save original
+                    }
+                    $graph[$u][$v] *= $penaltyFactor;
+                }
+                if (isset($graph[$v][$u])) {
+                    if (!isset($undoLog["$v|$u"])) {
+                        $undoLog["$v|$u"] = $graph[$v][$u]; // Save original
+                    }
+                    $graph[$v][$u] *= $penaltyFactor;
+                }
+            }
+        }
+
+        // Restore original weights from undo log
+        foreach ($undoLog as $key => $originalWeight) {
+            [$u, $v] = explode('|', $key);
+            $graph[$u][$v] = $originalWeight;
+        }
+
+        // Re-calculate distances on the original (restored) graph
+        foreach ($routes as &$route) {
+            $originalDist = 0;
+            $path = $route['path'];
+            for ($j = 0; $j < count($path) - 1; $j++) {
+                $u = $path[$j];
+                $v = $path[$j + 1];
+                $originalDist += $graph[$u][$v] ?? $graph[$v][$u] ?? 0;
+            }
+            $route['distance'] = $originalDist;
+        }
+        unset($route);
+
+        usort($routes, fn($a, $b) => $a['distance'] <=> $b['distance']);
+
+        return $routes;
+    }
+
+    /**
+     * Dijkstra dari raw edges (backward compatible)
+     */
+    public function shortestPath(array $nodes, array $edges, string $start, string $end)
+    {
+        // Build adjacency list dari edges
+        $graph = [];
+        foreach ($edges as $edge) {
+            $from = $edge['from_node_code'];
+            $to   = $edge['to_node_code'];
+            $w    = $edge['weight'];
+
+            $graph[$from][$to] = $w;
+
+            if (!$edge['one_way']) {
+                $graph[$to][$from] = $w;
+            }
+        }
+
+        return $this->shortestPathWithGraph($graph, $start, $end);
+    }
+}

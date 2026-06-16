@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <application
+        android:name=".MyApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/Theme.Tugasakhirku"
+        tools:targetApi="31">
+
+        <!-- Halaman awal sebagai activity pertama yang diluncurkan -->
+        <activity
+            android:name=".ui.halamanawal.HalamanAwalActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- MainActivity yang berisi fragment menu -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:label="@string/app_name" />
+
+        <!-- Tambahkan LoginActivity -->
+        <activity
+            android:name=".ui.login.LoginActivity"
+            android:exported="true" />
+
+        <!-- Tambahkan activity lainnya di sini, seperti SignupActivity -->
+        <activity android:name=".ui.signup.SignupActivity" />
+
+        <!-- DaftardonorActivity untuk menampilkan daftar donor -->
+        <activity
+            android:name=".ui.caridonor.DaftardonorActivity"
+            android:exported="false" />
+
+        <!-- MapCariDonorActivity untuk menampilkan peta rute donor -->
+        <activity
+            android:name=".ui.caridonor.MapCariDonorActivity"
+            android:exported="false" />
+
+        <!-- PermintaanMasukActivity untuk menampilkan daftar permintaan masuk -->
+        <activity
+            android:name=".ui.caridonor.PermintaanMasukActivity"
+            android:exported="false" />
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyAxftfeEoG5Gg6WKW4Q31d9oKqjbbm0_8c" />
+
+        <!-- Firebase Cloud Messaging Service -->
+        <service
+            android:name=".services.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>

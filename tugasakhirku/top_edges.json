@@ -1,0 +1,652 @@
+[
+    {
+        "source": 1476070063,
+        "target": 1476070116,
+        "type": "service",
+        "road_name": "",
+        "length_m": 192.4918150786,
+        "multiplier": 10,
+        "count": 18,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5575229320,
+        "target": 8163382002,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 44.50506383475,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 8163382002,
+        "target": 5575230313,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 7.4051725716404,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230313,
+        "target": 5575230319,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 68.024139486167,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230319,
+        "target": 5575229260,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 36.243889111064,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229260,
+        "target": 5575229747,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 41.176269382731,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229747,
+        "target": 5575229751,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 45.740809746976,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229751,
+        "target": 5575230523,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 5.7331028962269,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230523,
+        "target": 5575229255,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 20.175166979798,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229255,
+        "target": 5575230526,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 26.631857588713,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230526,
+        "target": 5397660044,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 43.82337377961,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5397660044,
+        "target": 5575230531,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 16.56266718411,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230531,
+        "target": 5575229252,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 74.744223349157,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229252,
+        "target": 5441370190,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 87.129519951062,
+        "multiplier": 2,
+        "count": 14,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575487740,
+        "target": 11903202608,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 61.701174127331,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 11903202608,
+        "target": 5575229567,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 12.231878173642,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229567,
+        "target": 5575230264,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 93.007998039888,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230264,
+        "target": 5575229101,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 33.565923255716,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229101,
+        "target": 5575229097,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 72.574967675254,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229097,
+        "target": 5575230258,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 33.829874290547,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230258,
+        "target": 5575230261,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 41.955573468625,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230261,
+        "target": 5397660046,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 37.94085107204,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230253,
+        "target": 8163382007,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 34.10649338215,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 8163382007,
+        "target": 5575229320,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 44.320939169186,
+        "multiplier": 2,
+        "count": 13,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 3774015194,
+        "target": 3774015191,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 140.64355770188,
+        "multiplier": 2,
+        "count": 12,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 3774015191,
+        "target": "5712747828",
+        "type": "residential",
+        "road_name": "",
+        "length_m": 47.343289484952,
+        "multiplier": 2,
+        "count": 12,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5573036173,
+        "target": 5573036176,
+        "type": "service",
+        "road_name": "",
+        "length_m": 83.660013383489,
+        "multiplier": 10,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 2956804381,
+        "target": 5564039294,
+        "type": "residential",
+        "road_name": "jalan kelinci",
+        "length_m": 7.2843651515467,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5564039294,
+        "target": 2956804375,
+        "type": "residential",
+        "road_name": "jalan kelinci",
+        "length_m": 57.383388792432,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5283035021,
+        "target": 5572757350,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 124.20266782568,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5572757350,
+        "target": 3774015194,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 81.276644541198,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5572528763,
+        "target": 5281843326,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 51.637819282304,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5281843326,
+        "target": 5271433589,
+        "type": "residential",
+        "road_name": "jalan tunggala ii a",
+        "length_m": 8.4991911538742,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5271433589,
+        "target": 6097892169,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 71.762733229991,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 6097892169,
+        "target": 5271433590,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 41.839140518833,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5271433590,
+        "target": 5271433596,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 152.85762853954,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5271433596,
+        "target": 5572527375,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 3.3899730274852,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5572527375,
+        "target": 5270168167,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 202.1156276579,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5270168167,
+        "target": 5270168172,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 76.827098720976,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5270168172,
+        "target": 5270168178,
+        "type": "residential",
+        "road_name": "",
+        "length_m": 65.797501660808,
+        "multiplier": 2,
+        "count": 11,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5397660048,
+        "target": 5575487740,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 75.685767312005,
+        "multiplier": 2,
+        "count": 10,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5397660046,
+        "target": 5575229755,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 75.504622976233,
+        "multiplier": 2,
+        "count": 10,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229755,
+        "target": 5575229756,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 18.860729916194,
+        "multiplier": 2,
+        "count": 10,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229756,
+        "target": 5575230291,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 26.164388315923,
+        "multiplier": 2,
+        "count": 10,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230291,
+        "target": 5575230255,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 40.014114368948,
+        "multiplier": 2,
+        "count": 10,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575230255,
+        "target": 5575229325,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 58.253771129201,
+        "multiplier": 2,
+        "count": 10,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5575229325,
+        "target": 5575230253,
+        "type": "residential",
+        "road_name": "jalan banteng",
+        "length_m": 25.934226784477,
+        "multiplier": 2,
+        "count": 10,
+        "route_types": [
+            "main",
+            "alt"
+        ]
+    },
+    {
+        "source": 5563485724,
+        "target": 6120355351,
+        "type": "service",
+        "road_name": "",
+        "length_m": 124.64849059167,
+        "multiplier": 10,
+        "count": 10,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 6100590894,
+        "target": 6100590899,
+        "type": "service",
+        "road_name": "",
+        "length_m": 60.998537269989,
+        "multiplier": 10,
+        "count": 10,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    },
+    {
+        "source": 5572757601,
+        "target": 5572757604,
+        "type": "service",
+        "road_name": "",
+        "length_m": 61.038080781645,
+        "multiplier": 10,
+        "count": 10,
+        "route_types": [
+            "alt",
+            "main"
+        ]
+    }
+]

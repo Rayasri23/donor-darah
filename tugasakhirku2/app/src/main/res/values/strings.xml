@@ -1,0 +1,13 @@
+
+<resources>
+    <string name="title_home">Home</string>
+    <string name="title_caridonor">Cari Donor</string>
+    <string name="title_stokdarah">Stok Darah</string>
+    <string name="title_event">Event</string>
+    <string name="title_profil">Profil</string>
+    <string name="app_name">Nama Aplikasi</string>
+
+    <!-- EventMapFragment strings -->
+    <string name="event_date_time">%1$s • %2$s</string>
+    <string name="lokasi_tidak_tersedia">Lokasi tidak tersedia</string>
+</resources>

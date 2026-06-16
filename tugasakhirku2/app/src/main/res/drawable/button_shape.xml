@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Lapisan pertama: Bayangan bawah dengan gradient -->
+    <item>
+        <shape>
+            <gradient
+                android:startColor="#33000000"
+            android:endColor="#00000000"
+            android:angle="90" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+
+    <!-- Lapisan kedua: Stroke tipis di sekitar EditText -->
+    <item>
+        <shape>
+            <solid android:color="@android:color/transparent" /> <!-- Transparan agar hanya terlihat stroke -->
+            <stroke
+                android:width="0.5dp"
+            android:color="#AEAEAE" /> <!-- Warna stroke, bisa Anda sesuaikan -->
+            <corners android:radius="4dp" /> <!-- Radius sudut stroke sesuai dengan latar belakang -->
+        </shape>
+    </item>
+
+    <!-- Lapisan ketiga: Latar belakang EditText -->
+    <item
+        android:left="0dp"
+        android:top="0dp"
+        android:right="0dp"
+        android:bottom="4dp"> <!-- Beri jarak pada latar belakang untuk bayangan -->
+        <shape>
+            <solid android:color="#FFFFFF" /> <!-- Warna dasar latar belakang EditText -->
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+
+</layer-list>
